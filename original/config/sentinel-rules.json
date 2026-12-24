@@ -1,0 +1,20 @@
+{
+  "_comment": "Allowlist for the simulated SOME/IP vehicle bus. 10.0.0.20 = body/chassis ECU sim, 10.0.0.21 = diagnostic gateway sim.",
+  "response": { "ban_after": 3, "ban_ttl_s": 300 },
+  "rules": [
+    { "name": "vehicle_speed", "service": "0x1234", "method": "0x8001", "sources": ["10.0.0.20", "127.0.0.1"],
+      "payload_len": 4, "freshness": "session", "min_interval_ms": 12, "max_rate_per_s": 60,
+      "range": { "offset": 0, "bytes": 2, "min": 0, "max": 2600 } },
+    { "name": "brake_pressure", "service": "0x1234", "method": "0x8002", "sources": ["10.0.0.20", "127.0.0.1"],
+      "payload_len": 4, "freshness": "session", "min_interval_ms": 12, "max_rate_per_s": 60,
+      "range": { "offset": 0, "bytes": 2, "min": 0, "max": 2000 } },
+    { "name": "door_unlock", "service": "0x2000", "method": "0x0001", "sources": ["10.0.0.20", "127.0.0.1"],
+      "payload_len": 1, "freshness": "session", "min_interval_ms": 500,
+      "deny_if": { "signal": "vehicle_speed", "gt": 50 } },
+    { "name": "ecu_reset", "service": "0x3000", "method": "0x0010", "sources": ["10.0.0.21", "127.0.0.1"],
+      "payload_len": 1, "freshness": "session", "min_interval_ms": 1000,
+      "deny_if": { "signal": "vehicle_speed", "gt": 50 } },
+    { "name": "diag_text", "service": "0x3000", "method": "0x0020", "sources": ["10.0.0.21", "10.0.0.30", "127.0.0.1"],
+      "payload_len": -1, "text": true, "max_rate_per_s": 10 }
+  ]
+}

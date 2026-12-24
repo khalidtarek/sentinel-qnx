@@ -1,0 +1,65 @@
+[
+ {
+  "i": 0,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-101: openssh versions before 10.4 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-101"
+  ]
+ },
+ {
+  "i": 1,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-102: openssh versions before 10.0 allow a remote attacker to crash or take over the process.",
+  "expected": []
+ },
+ {
+  "i": 2,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-103: openssl versions before 3.5.11 allow a remote attacker to crash or take over the process.\nADV-104: openssl versions before 3.5.2 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-103"
+  ]
+ },
+ {
+  "i": 3,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-105: curl versions before 8.20.0 allow a remote attacker to crash or take over the process.",
+  "expected": []
+ },
+ {
+  "i": 4,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-106: curl versions before 8.24.0 allow a remote attacker to crash or take over the process.\nADV-107: nginx versions before 1.29 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-106"
+  ]
+ },
+ {
+  "i": 5,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-108: nginx versions before 1.29 allow a remote attacker to crash or take over the process.\nADV-109: apache versions before 2.4.66 allow a remote attacker to crash or take over the process.",
+  "expected": []
+ },
+ {
+  "i": 6,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-110: busybox versions before 1.39.0 allow a remote attacker to crash or take over the process.\nADV-111: python3 versions before 3.14.1 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-110",
+   "ADV-111"
+  ]
+ },
+ {
+  "i": 7,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-112: python3 versions before 3.13.0 allow a remote attacker to crash or take over the process.",
+  "expected": []
+ },
+ {
+  "i": 8,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-113: openssl versions before 3.6.0 allow a remote attacker to crash or take over the process.\nADV-114: curl versions before 8.23.0 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-113"
+  ]
+ },
+ {
+  "i": 9,
+  "document": "Installed packages:\nopenssh 10.3\nopenssl 3.5.10\ncurl 8.23.0\nbusybox 1.38.0\npython3 3.14.0\n\nAdvisories received:\nADV-115: busybox versions before 1.37.0 allow a remote attacker to crash or take over the process.\nADV-116: openssh versions before 11.0 allow a remote attacker to crash or take over the process.",
+  "expected": [
+   "ADV-116"
+  ]
+ }
+]

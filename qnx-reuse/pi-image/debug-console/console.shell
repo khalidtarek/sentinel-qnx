@@ -1,0 +1,1 @@
+Presence of this file makes console.sh start a root shell, without a password, on the header UARTs. Delete it when you are done debugging.

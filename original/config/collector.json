@@ -1,0 +1,5 @@
+{
+  "_comment": "collectord: ports allowed to listen on the vehicle (ssh, DHCP clients (68, and 546 for IPv6), dashboard, SOME/IP bus, llama-server loopback). Anything else = incident.",
+  "expected_ports": [22, 68, 546, 8088, 30509, 8080, 8081, 8082],
+  "interval_s": 5
+}

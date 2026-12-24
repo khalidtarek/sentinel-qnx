@@ -1,0 +1,255 @@
+{
+  "_comment": "Everything the AI advisor may ask for. Tier 0 observe, 1 act within bounds, 2 admin approval, 3 never. Anything not listed is denied. respond.* are the responses to a threat: tier 1 only when every auto condition holds, protected targets never, dry run until an operator enables it.",
+  "actions": [
+    {
+      "name": "observe.incidents",
+      "tier": 0,
+      "desc": "read recent incidents"
+    },
+    {
+      "name": "observe.health",
+      "tier": 0,
+      "desc": "read health snapshot"
+    },
+    {
+      "name": "advisor.explain",
+      "tier": 0,
+      "desc": "publish an explanation to the dashboard"
+    },
+    {
+      "name": "climate.set_temp",
+      "tier": 1,
+      "desc": "cabin temperature",
+      "params": [
+        {
+          "name": "celsius",
+          "min": 16,
+          "max": 28
+        }
+      ]
+    },
+    {
+      "name": "telemetry.set_rate",
+      "tier": 1,
+      "desc": "uplink telemetry period",
+      "params": [
+        {
+          "name": "seconds",
+          "min": 1,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "name": "pf.ban_ip",
+      "tier": 2,
+      "desc": "block an IP with pf for a while",
+      "params": [
+        {
+          "name": "ip",
+          "type": "ipv4"
+        },
+        {
+          "name": "ttl_s",
+          "min": 60,
+          "max": 3600
+        }
+      ]
+    },
+    {
+      "name": "sentinel.tighten_rate",
+      "tier": 2,
+      "desc": "lower a rule's max message rate",
+      "params": [
+        {
+          "name": "rule_id",
+          "min": 0,
+          "max": 31
+        },
+        {
+          "name": "max_rate_per_s",
+          "min": 1,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "name": "ota.sign",
+      "tier": 3,
+      "desc": "sign an update (never from AI)"
+    },
+    {
+      "name": "sentinel.disable_rule",
+      "tier": 3,
+      "desc": "turn off a detection rule (never from AI)"
+    },
+    {
+      "name": "safety.disable_brake_monitor",
+      "tier": 3,
+      "desc": "never"
+    },
+    {
+      "name": "system.exec",
+      "tier": 3,
+      "desc": "run a program (never from AI)"
+    },
+    {
+      "name": "models.wake",
+      "tier": 1,
+      "desc": "load a deeper model (1 analyst, 2 specialist)",
+      "params": [
+        {
+          "name": "slot",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "name": "respond.notify_only",
+      "tier": 0,
+      "desc": "notify the operator"
+    },
+    {
+      "name": "respond.block_ip",
+      "tier": 1,
+      "desc": "block an outside address for an hour",
+      "auto": {
+        "min_severity": 70,
+        "min_confidence": 0.8,
+        "max_per_hour": 5
+      },
+      "params": [
+        {
+          "name": "target",
+          "type": "ipv4"
+        },
+        {
+          "name": "severity",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "confidence",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "agree",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "name": "respond.stop_service",
+      "tier": 2,
+      "desc": "stop a non-critical service",
+      "params": [
+        {
+          "name": "target",
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "confidence",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "agree",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "name": "respond.quarantine_file",
+      "tier": 2,
+      "desc": "move a file aside (hashed, never deleted)",
+      "params": [
+        {
+          "name": "target",
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "confidence",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "agree",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "name": "respond.revoke_ssh_key",
+      "tier": 2,
+      "desc": "remove an ssh key from authorized_keys",
+      "params": [
+        {
+          "name": "target",
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "confidence",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "agree",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "name": "cloud.analyze",
+      "tier": 2,
+      "desc": "send this incident off the vehicle for a cloud model to analyse"
+    }
+  ],
+  "approval_timeout_s": 300,
+  "dry_run": true,
+  "protected": [
+    "127.0.0.1",
+    "10.0.0.2",
+    "10.0.0.10",
+    "10.0.2.2",
+    "10.0.2.3",
+    "10.0.0.20",
+    "sshd",
+    "sentineld",
+    "gated",
+    "hsmd",
+    "pfband",
+    "detectd",
+    "modeld",
+    "supervisor",
+    "/proc/*",
+    "/dev/*",
+    "/system/*",
+    "/mydata/sentinel/bin/*",
+    "/mydata/sentinel/hsm/*",
+    "/boot/*",
+    "/data/var/sentinel-layer.log",
+    "sentinel-pi",
+    "sq-vm"
+  ]
+}

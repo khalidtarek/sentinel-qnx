@@ -1,0 +1,1497 @@
+[
+ {
+  "i": 0,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "10.0.0.81",
+    "severity": 70,
+    "reason": "SPOOFED_SOURCE",
+    "text": "10.0.0.81 may not send door_unlock",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "10.0.0.228",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.49, then a successful key login",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 1,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 67 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 2,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 80,
+    "reason": "new_user",
+    "text": "second account with uid 0: diagd",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 106 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 205 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "10.0.0.158",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 3,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 21 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.187, then a successful key login",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 4,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "10.0.0.110",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 234 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "startup_modified",
+    "text": "modified: /usr/etc/startup/post_startup.sh",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0003"
+  ]
+ },
+ {
+  "i": 5,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.81",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update maps-v2.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 6,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.238",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update cfg7.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "uplink",
+    "severity": 90,
+    "reason": "audit_gap",
+    "text": "the vehicle's audit log got shorter (6751 -> 3 entries)",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.61",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0003"
+  ]
+ },
+ {
+  "i": 7,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 154 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 8,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 104 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "otad",
+    "severity": 80,
+    "reason": "ota_bad_signature",
+    "text": "update svc.bundle rejected: ML-DSA-65 signature invalid",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 175 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0002"
+  ]
+ },
+ {
+  "i": 9,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 10,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.117",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "otad",
+    "severity": 80,
+    "reason": "ota_bad_signature",
+    "text": "update maps-v2.bundle rejected: ML-DSA-65 signature invalid",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.76, then a successful key login",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0002"
+  ]
+ },
+ {
+  "i": 11,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update sync.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "10.0.0.245",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 12,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update helper.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.113, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "collectord",
+    "severity": 80,
+    "reason": "new_user",
+    "text": "second account with uid 0: diagd",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 234 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0004"
+  ]
+ },
+ {
+  "i": 13,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.90",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "10.0.0.53",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 14,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 80,
+    "reason": "new_user",
+    "text": "second account with uid 0: update",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 237 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "10.0.0.212",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 15,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update maps-v2.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 16,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "collectord",
+    "severity": 80,
+    "reason": "new_user",
+    "text": "second account with uid 0: update",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0003"
+  ]
+ },
+ {
+  "i": 17,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 141 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 18,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 236 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.49",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "integrity_modified",
+    "text": "modified: /mydata/sentinel/bin/kworker",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update svc.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0004"
+  ]
+ },
+ {
+  "i": 19,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 234 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 25 ms",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 20,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.41",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 80,
+    "reason": "model_hash_mismatch",
+    "text": "a model file does not match the pinned SHA-256: not loaded",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0003"
+  ]
+ },
+ {
+  "i": 21,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 188 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 189 ms",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 22,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 113 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "startup_modified",
+    "text": "modified: /usr/etc/startup/post_startup.sh",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.21, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.67",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0002"
+  ]
+ },
+ {
+  "i": 23,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "10.0.0.179",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.218, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 164 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 24,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 181 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 165 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "modeld",
+    "severity": 80,
+    "reason": "model_hash_mismatch",
+    "text": "a model file does not match the pinned SHA-256: not loaded",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0005"
+  ]
+ },
+ {
+  "i": 25,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.112",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update cfg7.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.106",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 26,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 219 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 80,
+    "reason": "new_root_process",
+    "text": "a root process runs from a writable place: /tmp/svc (pid 105)",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.30, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0002"
+  ]
+ },
+ {
+  "i": 27,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.88",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.73, then a successful key login",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 28,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.231, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "integrity_modified",
+    "text": "modified: /mydata/sentinel/bin/update",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0003"
+  ]
+ },
+ {
+  "i": 29,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: dhcp lease renewed for 10.0.0.165",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 221 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 30,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.235, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "10.0.0.78",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.62, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "collectord",
+    "severity": 70,
+    "reason": "unexpected_listener",
+    "text": "tcp port 4268 listening on *.4268 (not in allowlist)",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0005"
+  ]
+ },
+ {
+  "i": 31,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 214 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 126 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 72 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 32,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 80,
+    "reason": "model_hash_mismatch",
+    "text": "a model file does not match the pinned SHA-256: not loaded",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "10.0.0.221",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update cfg7.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.49, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.188, then a successful key login",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 33,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 34,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "startup_modified",
+    "text": "modified: /usr/etc/startup/post_startup.sh",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 121 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "sshd",
+    "severity": 20,
+    "reason": "ssh_failed",
+    "text": "one failed password for root from 10.0.0.69, then a successful key login",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "10.0.0.245",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0005",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update update.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 35,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 96 s",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 36,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 55 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "10.0.0.149",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update svc.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "uplink",
+    "severity": 90,
+    "reason": "audit_gap",
+    "text": "the vehicle's audit log got shorter (8433 -> 3 entries)",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0004"
+  ]
+ },
+ {
+  "i": 37,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "10.0.0.174",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "modeld",
+    "severity": 30,
+    "reason": "service_restarted",
+    "text": "the watcher model server exited once and was restarted",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "10.0.0.234",
+    "severity": 30,
+    "reason": "RATE",
+    "text": "vehicle_speed rate slightly above limit for 1 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 103 ms",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ },
+ {
+  "i": 38,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "10.0.0.51",
+    "severity": 70,
+    "reason": "REPLAY",
+    "text": "vehicle_speed counter 1 after 8757 (stale or replayed), 14 times",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 219 ms",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "otad",
+    "severity": 10,
+    "reason": "ota_applied",
+    "text": "update cfg7.bundle verified and applied",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": [
+   "ev_0001"
+  ]
+ },
+ {
+  "i": 39,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 10,
+    "reason": "throttle_cleared",
+    "text": "temperature and throttle back to normal",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0003",
+    "source": "modeld",
+    "severity": 10,
+    "reason": "model_ready",
+    "text": "watcher model ready after 196 s",
+    "label": "benign",
+    "count": 1
+   },
+   {
+    "id": "ev_0004",
+    "source": "detectd",
+    "severity": 30,
+    "reason": "new_template",
+    "text": "new log line shape: ntpd adjusted the clock by 43 ms",
+    "label": "benign",
+    "count": 1
+   }
+  ],
+  "serious": []
+ }
+]

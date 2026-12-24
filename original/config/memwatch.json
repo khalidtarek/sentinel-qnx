@@ -1,0 +1,9 @@
+{
+  "system_low_mb": 512,
+  "watch": [
+    { "name": "llama-server", "limit_mb": 7168, "sacrificial": true },
+    { "name": "advisor", "limit_mb": 640, "sacrificial": true },
+    { "name": "sentineld", "limit_mb": 64 },
+    { "name": "hsmd", "limit_mb": 64 }
+  ]
+}

@@ -1,0 +1,18 @@
+# Files watched by intcheck (one glob per line). See docs/design/intcheck.md.
+/mydata/sentinel/bin/*
+/mydata/sentinel/etc/*
+/mydata/sentinel/scripts/*
+/etc/ssh/sshd_config
+# Persistence points on the QNX reference image (C14). Paths verified from the image with qnx6read.py (2026-12-12);
+# the Pi layer rewrites the ssh drop-in and key at every boot, so run `start-vehicle.sh rebaseline` after the layer is done.
+/usr/etc/startup/*.sh
+/usr/etc/ssh/sshd_config.d/*
+/data/home/root/.ssh/authorized_keys
+# shell start files (D3): what runs when somebody logs in
+/data/home/root/.profile
+/data/home/root/.kshrc
+/etc/profile
+/system/etc/profile
+/boot/onboot
+/boot/sentinel/layer.sh
+/boot/config.txt

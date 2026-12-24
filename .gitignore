@@ -1,0 +1,64 @@
+build*/
+*.key
+*.pem
+.env
+*.gguf
+*.bin
+*.sqpkg
+*.sig
+captures/
+state/
+original/tests/t_*
+t_*
+.remember/
+*.zip
+__pycache__/
+original/apps/dashboard/fixtures/demo-state/
+
+# QNX VM images and their ssh keys (mkqnximage)
+/vm/
+keys/
+/.deploy.*
+
+# Captures, keys and disk images that should never be tracked
+*.pcap
+*.pcapng
+*.p12
+*.der
+*.pub
+*.qcow2
+*.vhdx
+*.img
+
+# serial captures from the board (serial numbers, addresses)
+rpi5_logs/
+
+# kernel traces
+*.kev
+*.kev.txt
+
+# Kernel traces from the timing measurement: large; the decoded summaries are in the json
+original/bench/pi-campaign/trace/*.kev
+original/bench/pi-campaign/trace/*.kev.txt
+original/bench/pi-campaign/*/queue*
+
+# kept in the private project only
+/HANDOFF.md
+/docs/video-script.md
+/docs/rehearsal-script.md
+/docs/submission.md
+/docs/coordination.md
+/docs/status.md
+/docs/env-check.md
+/docs/milestones.md
+/docs/pi-boot-findings.md
+/docs/pi-runbook.md
+/docs/target-notes.md
+/docs/qemu-wsl-setup.md
+/.gitlab-ci.yml
+/original/workflows/make_github_snapshot.py
+/original/workflows/make-public-copy.sh
+/original/bench/results/*
+!/original/bench/results/.gitkeep
+/original/bench/pi-campaign/
+/original/bench/rehearsal/

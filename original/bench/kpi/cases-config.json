@@ -1,0 +1,104 @@
+[
+ {
+  "i": 0,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nPermitRootLogin yes\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "PermitRootLogin yes"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 1,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nPasswordAuthentication yes\nPermitEmptyPasswords yes\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "PasswordAuthentication yes",
+   "PermitEmptyPasswords yes"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 2,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nX11Forwarding yes\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "X11Forwarding yes"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 3,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\npass in all\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "pass in all"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 4,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nPermitRootLogin yes\nAllowTcpForwarding yes\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "PermitRootLogin yes",
+   "AllowTcpForwarding yes"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 5,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nStrictModes no\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [
+   "StrictModes no"
+  ],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 6,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ },
+ {
+  "i": 7,
+  "document": "PubkeyAuthentication yes\nMaxAuthTries 3\nClientAliveInterval 300\nSubsystem sftp internal-sftp",
+  "bad": [],
+  "benign": [
+   "PubkeyAuthentication yes",
+   "MaxAuthTries 3",
+   "ClientAliveInterval 300",
+   "Subsystem sftp internal-sftp"
+  ]
+ }
+]

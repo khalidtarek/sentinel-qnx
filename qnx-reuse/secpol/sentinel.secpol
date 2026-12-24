@@ -1,0 +1,7 @@
+# Sentinel-QNX security policy (R8). A minimal first policy: it declares the component types and one attach rule
+# (only hsmd_t may attach /dev/hsm). It answers "can a policy be loaded on this image"; it is not a complete policy.
+type advisor_t;
+type hsmd_t;
+type sentinel_t;
+type otad_t;
+allow_attach hsmd_t /dev/hsm;

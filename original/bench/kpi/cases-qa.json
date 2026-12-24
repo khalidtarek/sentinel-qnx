@@ -1,0 +1,175 @@
+[
+ {
+  "i": 0,
+  "document": "What is a replay attack on the vehicle bus?",
+  "groups": [
+   [
+    "captur",
+    "record"
+   ],
+   [
+    "again",
+    "resend",
+    "re-send",
+    "replay"
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "document": "What is address spoofing?",
+  "groups": [
+   [
+    "pretend",
+    "forg",
+    "fake",
+    "imperson",
+    "falsif"
+   ],
+   [
+    "address",
+    "source",
+    "sender"
+   ]
+  ]
+ },
+ {
+  "i": 2,
+  "document": "Why use a post-quantum key exchange such as ML-KEM?",
+  "groups": [
+   [
+    "quantum"
+   ],
+   [
+    "decrypt",
+    "secret",
+    "key",
+    "confidential"
+   ]
+  ]
+ },
+ {
+  "i": 3,
+  "document": "What does a firewall that denies by default do?",
+  "groups": [
+   [
+    "block",
+    "drop",
+    "den",
+    "reject"
+   ],
+   [
+    "allow",
+    "permit",
+    "explicit",
+    "rule"
+   ]
+  ]
+ },
+ {
+  "i": 4,
+  "document": "What is a signed software update for?",
+  "groups": [
+   [
+    "signature",
+    "signed",
+    "verif"
+   ],
+   [
+    "tamper",
+    "authentic",
+    "origin",
+    "integrity",
+    "trust"
+   ]
+  ]
+ },
+ {
+  "i": 5,
+  "document": "What is privilege escalation?",
+  "groups": [
+   [
+    "privilege",
+    "permission",
+    "access",
+    "right"
+   ],
+   [
+    "higher",
+    "more",
+    "elevat",
+    "root",
+    "admin"
+   ]
+  ]
+ },
+ {
+  "i": 6,
+  "document": "What is a prompt injection against an AI model?",
+  "groups": [
+   [
+    "instruction",
+    "prompt",
+    "input",
+    "text"
+   ],
+   [
+    "model",
+    "ai"
+   ]
+  ]
+ },
+ {
+  "i": 7,
+  "document": "Why keep private keys inside a security module?",
+  "groups": [
+   [
+    "key"
+   ],
+   [
+    "never leave",
+    "not leave",
+    "extract",
+    "steal",
+    "isolat",
+    "protect",
+    "expos"
+   ]
+  ]
+ },
+ {
+  "i": 8,
+  "document": "What is a brute-force login attack?",
+  "groups": [
+   [
+    "many",
+    "repeat",
+    "guess",
+    "trial"
+   ],
+   [
+    "password",
+    "login",
+    "credential"
+   ]
+  ]
+ },
+ {
+  "i": 9,
+  "document": "What is harvest now, decrypt later?",
+  "groups": [
+   [
+    "record",
+    "captur",
+    "store",
+    "collect",
+    "harvest"
+   ],
+   [
+    "later",
+    "future",
+    "quantum"
+   ]
+  ]
+ }
+]

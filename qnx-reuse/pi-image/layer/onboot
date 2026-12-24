@@ -1,0 +1,8 @@
+# Sentinel-QNX hook. The QNX reference image runs this file (ksh) from the FAT boot partition, via /proc/boot/mount_fs.sh,
+# before /usr and /data are mounted. Keep it tiny and never block: both parts run in the background, in parallel.
+#  1. console.sh = the default diagnostic fallback: /boot/console.log on the card plus the RP1 header UARTs. It touches neither
+#     /usr, /data nor the SSD, so it cannot get in the way of the layer. Started first so it logs even if the layer fails.
+#  2. sentinel/layer.sh = the Sentinel layer (ssh key, 10.0.0.2 alias, NVMe on /mydata).
+# Each is skipped if its file is missing, so this onboot also works on an unmodified reference card.
+[ -f /boot/console.sh ] && ksh /boot/console.sh > /dev/null 2>&1 &
+[ -f /boot/sentinel/layer.sh ] && ksh /boot/sentinel/layer.sh > /dev/null 2>&1 &

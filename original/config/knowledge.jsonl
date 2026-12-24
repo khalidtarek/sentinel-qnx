@@ -1,0 +1,21 @@
+{"text": "T0830 Adversary-in-the-Middle: someone on the vehicle network copies, delays or imitates messages. Replayed counters and frames arriving off schedule are typical signs."}
+{"text": "T0814 Denial of Service: a flood of messages or requests to stop a function from working; seen as rate limit violations."}
+{"text": "T0836 Modify Parameter: a value outside its safe range is sent to change how a controller behaves."}
+{"text": "T0831 Manipulation of Control: a command is issued in a state where it is unsafe, for example unlocking doors at speed."}
+{"text": "T1110.001 Password Guessing: repeated failed logins against ssh from one source."}
+{"text": "T1037 Boot or Logon Initialization Scripts: persistence by editing startup scripts, the boot hook or ssh key files."}
+{"text": "T1565.001 Stored Data Manipulation: watched configuration or program files changed after the signed baseline."}
+{"text": "T1499 Endpoint Denial of Service: a process exhausts memory or CPU."}
+{"text": "T1195 Supply Chain Compromise: a tampered or wrongly signed update package."}
+{"text": "AML.T0051 LLM Prompt Injection: text crafted to make the model follow instructions, planted in logs, diagnostic messages or file names."}
+{"text": "Runbook replay or mimicry: confirm which source sent the frames. If it is not an allow-listed ECU, block it at the firewall for a limited time. Never block the legitimate ECU address: raise an alert and check the ECU."}
+{"text": "Runbook failed logins: check the source address, keep password login off where possible, block the source for a limited time, never block the operator laptop."}
+{"text": "Runbook startup or ssh key change: treat as possible persistence. Compare with the signed baseline, quarantine the changed file only after an operator approves, then rebaseline."}
+{"text": "Runbook rejected or rolled back update: do not retry. Verify the package origin and both signatures on the build host."}
+{"text": "Runbook anomaly or unexpected listener: identify the process and port, stop the service only after approval, and watch for it to return."}
+{"text": "Hardening sshd: PermitRootLogin should be no or prohibit-password; PasswordAuthentication should be no; PermitEmptyPasswords must be no; set MaxAuthTries to 3 or lower; restrict ciphers and MACs to modern ones."}
+{"text": "Hardening firewall: keep unused service ports blocked, rate limit ssh, log drops, and never allow remote debug agents such as qconn."}
+{"text": "Hardening updates and keys: require both the classical and the post-quantum signature; keep private signing keys off the vehicle; encrypt key files at rest."}
+{"text": "Hybrid cryptography: a classical algorithm and a post-quantum algorithm are both used, so an attacker must break both."}
+{"text": "Harvest now, decrypt later: traffic is recorded today and decrypted once a quantum computer can break the classical key exchange."}
+{"text": "SOME/IP: a service oriented message protocol used on in-vehicle Ethernet; the intrusion detection here checks source, length, counter freshness, timing, rate, range and interlocks."}

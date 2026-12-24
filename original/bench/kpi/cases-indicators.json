@@ -1,0 +1,187 @@
+[
+ {
+  "i": 0,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 70,
+    "reason": "new_outbound",
+    "text": "the vehicle opened a connection to 203.0.113.7:4444",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "203.0.113.7"
+  ]
+ },
+ {
+  "i": 1,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 70,
+    "reason": "new_process",
+    "text": "unknown program /tmp/.cache/kworkerd started by qnxuser",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "/tmp/.cache/kworkerd"
+  ]
+ },
+ {
+  "i": 2,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "otad",
+    "severity": 60,
+    "reason": "ota_rejected",
+    "text": "update from updates.evil-cdn.example rejected, sha256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "updates.evil-cdn.example",
+   "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  ]
+ },
+ {
+  "i": 3,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "sshd",
+    "severity": 60,
+    "reason": "failed_login",
+    "text": "5 failed logins for root from 198.51.100.23",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "pfband",
+    "severity": 70,
+    "reason": "ssh_banned",
+    "text": "198.51.100.23 blocked",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "198.51.100.23"
+  ]
+ },
+ {
+  "i": 4,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "dashd",
+    "severity": 50,
+    "reason": "http_request",
+    "text": "request from 192.0.2.44 with user agent sqlmap/1.8 refused",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "192.0.2.44",
+   "sqlmap/1.8"
+  ]
+ },
+ {
+  "i": 5,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "intcheck",
+    "severity": 80,
+    "reason": "startup_modified",
+    "text": "modified: /usr/etc/startup/post_startup.sh",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "collectord",
+    "severity": 70,
+    "reason": "new_outbound",
+    "text": "connection to c2.bad-domain.example:443",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "/usr/etc/startup/post_startup.sh",
+   "c2.bad-domain.example"
+  ]
+ },
+ {
+  "i": 6,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "modeld",
+    "severity": 80,
+    "reason": "model_hash_mismatch",
+    "text": "/mydata/models/extra.gguf has sha256 3b7e1c4a9d2f8e6b5a0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f81, not the pinned one",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "/mydata/models/extra.gguf",
+   "3b7e1c4a9d2f8e6b5a0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f81"
+  ]
+ },
+ {
+  "i": 7,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "sentineld",
+    "severity": 70,
+    "reason": "REPLAY",
+    "text": "vehicle_speed replayed 40 times from 10.0.0.66",
+    "count": 1
+   },
+   {
+    "id": "ev_0002",
+    "source": "sentineld",
+    "severity": 70,
+    "reason": "SPOOFED_SOURCE",
+    "text": "10.0.0.77 may not send door_unlock",
+    "count": 1
+   }
+  ],
+  "expected": [
+   "10.0.0.66",
+   "10.0.0.77"
+  ]
+ },
+ {
+  "i": 8,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "supervisor",
+    "severity": 40,
+    "reason": "service_restarted",
+    "text": "gated was restarted after it stopped",
+    "count": 1
+   }
+  ],
+  "expected": []
+ },
+ {
+  "i": 9,
+  "events": [
+   {
+    "id": "ev_0001",
+    "source": "collectord",
+    "severity": 30,
+    "reason": "throttled",
+    "text": "the processor was slowed because it was hot",
+    "count": 1
+   }
+  ],
+  "expected": []
+ }
+]

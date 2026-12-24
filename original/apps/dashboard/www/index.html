@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel-QNX vehicle dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Sentinel-QNX <span class="sub">vehicle computer · QNX 8.0 · read-only view</span></div>
+  <div class="hdr-right"><span id="clock">--:--:--</span> <span id="conn" class="dot" title="connection"></span></div>
+</header>
+
+<main>
+  <section class="fixed">
+    <article class="panel" id="p-health">
+      <h2>Health</h2>
+      <div class="score" id="score">--</div>
+      <ul class="factors" id="factors"></ul>
+      <div class="muted" id="health-meta"></div>
+    </article>
+
+    <article class="panel wall" id="p-wall">
+      <h2>Containment wall <span class="muted small">every denial by the OS or the gate</span></h2>
+      <ol id="wall" class="rows"></ol>
+    </article>
+
+    <article class="panel" id="p-crypto">
+      <h2>Crypto <span class="muted small">hybrid PQC via OpenSSL 3.5 port</span></h2>
+      <div id="crypto"></div>
+    </article>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="ids" class="active">Bus / IDS</button>
+    <button data-tab="pf">pf bans</button>
+    <button data-tab="mem">Memory</button>
+    <button data-tab="ota">OTA A/B</button>
+    <button data-tab="hsm">HSM keys</button>
+    <button data-tab="adv">Advisor</button>
+    <button data-tab="ai">AI pipeline</button>
+  </nav>
+
+  <section class="tab active" id="tab-ids">
+    <div class="grid2">
+      <div><h3>Verdicts</h3><div id="ids-counters" class="counters"></div><h3>Signals</h3><table id="ids-signals"></table></div>
+      <div><h3>Incidents</h3><ol id="incidents" class="rows"></ol></div>
+    </div>
+  </section>
+  <section class="tab" id="tab-pf"><h3>Active bans <span id="pf-table" class="muted small"></span></h3><table id="pf"></table></section>
+  <section class="tab" id="tab-mem"><h3>Memory <span id="mem-sys" class="muted small"></span></h3><table id="mem"></table></section>
+  <section class="tab" id="tab-ota">
+    <div class="grid2">
+      <div><h3>Slots</h3><div id="ota-slots" class="slots"></div></div>
+      <div><h3>Last bundle</h3><div id="ota-last"></div><h3>History</h3><ol id="ota-events" class="rows"></ol></div>
+    </div>
+  </section>
+  <section class="tab" id="tab-hsm"><h3>Keys held by <span id="hsm-holder">hsmd</span></h3><table id="hsm"></table><h3>Post-quantum inventory <span class="muted">(what a future quantum computer could break; Q-day is simulated)</span></h3><table id="inventory"></table></section>
+  <section class="tab" id="tab-adv">
+    <div class="grid2">
+      <div><h3>Advisor <span id="adv-mode" class="badge"></span></h3><p id="adv-text" class="explain"></p><p id="adv-second" class="muted"></p><pre id="adv-action"></pre></div>
+      <div><h3>Diagnostic frames (data, not instructions)</h3><ol id="diag" class="rows mono"></ol></div>
+    </div>
+  </section>
+  <section class="tab" id="tab-ai">
+    <div class="grid2">
+      <div><h3>Models <span id="ai-models-note" class="muted small"></span></h3><table id="ai-models"></table>
+        <h3>Detector <span id="ai-detect" class="muted small"></span></h3><ol id="ai-queue" class="rows"></ol>
+        <h3>Notifications</h3><ol id="ai-notify" class="rows"></ol></div>
+      <div><h3>Who did what <span class="muted small">models propose, a fixed gate decides; newest first</span></h3><ol id="ai-chain" class="rows"></ol>
+        <h3>Waiting for a person <span id="ai-gate" class="muted small"></span></h3><table id="ai-pending"></table>
+        <h3>Model jobs <span class="muted small">checked against schema and evidence before anything is shown</span></h3><ol id="ai-jobs" class="rows"></ol></div>
+    </div>
+  </section>
+</main>
+
+<footer class="muted small">Simulated vehicle bus (SOME/IP over UDP). Q-day is simulated. This page cannot change anything on the vehicle.</footer>
+<script src="app.js"></script>
+</body>
+</html>

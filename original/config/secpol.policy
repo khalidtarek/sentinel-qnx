@@ -1,0 +1,138 @@
+# Security types of the vehicle's services (QNX security policy). One type per service started by start-vehicle.sh.
+# Abilities are granted per type: a root service in a type has only what is listed for it.
+type sq_hsmd_t;
+type sq_pfband_t;
+type sq_sentineld_t;
+type sq_gated_t;
+type sq_memwatchd_t;
+type sq_collectord_t;
+type sq_otad_t;
+type sq_intcheck_t;
+type sq_uplinkd_t;
+type sq_dashd_t;
+type sq_detectd_t;
+type sq_modeld_t;
+type sq_actd_t;          # last two: target-check knows the types by their order here
+type sq_logfeed_t;
+# a type without any rule is not kept by the kernel: each gets its own (unused) name it may attach
+allow_attach sq_hsmd_t /dev/hsm;
+allow_attach sq_pfband_t /dev/sq_pfband;
+allow_attach sq_sentineld_t /dev/sq_sentineld;
+allow_attach sq_gated_t /dev/sq_gated;
+allow_attach sq_actd_t /dev/sq_actd;
+allow_attach sq_logfeed_t /dev/sq_logfeed;
+allow_attach sq_memwatchd_t /dev/sq_memwatchd;
+allow_attach sq_collectord_t /dev/sq_collectord;
+allow_attach sq_otad_t /dev/sq_otad;
+allow_attach sq_intcheck_t /dev/sq_intcheck;
+allow_attach sq_uplinkd_t /dev/sq_uplinkd;
+allow_attach sq_dashd_t /dev/sq_dashd;
+allow_attach sq_detectd_t /dev/sq_detectd;
+allow_attach sq_modeld_t /dev/sq_modeld;
+
+# The vault's custom abilities, one per key (hsm-acl.conf): a loaded policy knows only declared ones. None is given by
+# default; sandbox-run -G grants them to the one program that needs each.
+ability hsm/sign-integrity allow { };
+ability hsm/sign-uplink allow { };
+ability hsm/sign-evidence allow { };
+ability hsm/kem-decaps allow { };
+
+# learned on the board (secpolgenerate): changing a file's owner is used by root processes at start-up
+ability iofunc/chown allow { root };
+
+# who may use which key: each of these abilities goes to one type only, whoever the program's user is
+allow sq_uplinkd_t self:ability { nonroot hsm/sign-uplink };
+allow sq_intcheck_t self:ability { nonroot hsm/sign-integrity };
+
+# a service that drops to another user may drop to exactly that one
+allow sq_uplinkd_t self:ability { setuid:1101 setgid:1100,1101 };
+allow sq_intcheck_t self:ability { setuid:1102 setgid:1100,1102 };
+allow sq_dashd_t self:ability { setuid:1103 setgid:1103 };
+
+# -- learned on the board with secpolgenerate (2026-12-14), checked against what each service does --
+# programs outside any type may open the vault's channel; the vault itself still checks the key's ability on every request
+type default;
+allow default self:ability { nonroot channel_connect:sq_hsmd_t };
+allow default sq_hsmd_t:channel connect;
+allow sq_intcheck_t self:ability { nonroot channel_connect:sq_hsmd_t };
+allow sq_uplinkd_t self:ability { nonroot channel_connect:sq_hsmd_t };
+# the collector reads the mailbox registers (temperature, throttling) and asks about other processes
+allow sq_sentineld_t self:ability { iofunc/chown };
+
+# the network stack's own abilities (io-sock), and who gets them; typed services also need to be allowed to connect to it
+ability network/jailroot allow { };          # use of the main network stack at all
+ability network/admin allow { };
+ability network/privport allow { };
+ability network/rawsocket allow { };
+ability network/reuseport allow { };
+allow sq_sentineld_t self:ability { network/reuseport };
+allow sq_pfband_t default:channel connect;
+allow sq_sentineld_t default:channel connect;
+allow sq_uplinkd_t default:channel connect;
+allow sq_dashd_t default:channel connect;
+allow sq_otad_t default:channel connect;
+allow sq_intcheck_t default:channel connect;
+allow sq_gated_t default:channel connect;
+allow sq_hsmd_t default:channel connect;
+allow sq_memwatchd_t default:channel connect;
+allow sq_collectord_t default:channel connect;
+allow sq_modeld_t default:channel connect;
+allow sq_detectd_t default:channel connect;
+allow sq_sentineld_t self:ability { network/jailroot };
+allow sq_intcheck_t self:ability { nonroot network/jailroot };
+allow sq_uplinkd_t self:ability { nonroot network/jailroot };
+allow sq_dashd_t self:ability { nonroot network/jailroot };
+allow sq_detectd_t self:ability { network/jailroot };
+
+# services that start a program and then take away its right to start more (sandbox-run -S), as another user or group
+allow sq_dashd_t self:ability { spawn_setuid:1103 spawn_setgid:1103 xprocess_able };
+allow sq_intcheck_t self:ability { spawn_setgid:1100,1102 xprocess_able };
+
+# stopping a program that runs as another user: the parent may send it these signals (hang up, interrupt, kill, stop)
+allow sq_dashd_t self:ability { signal:1,2,9,15 };
+allow sq_intcheck_t self:ability { signal:1,2,9,15 };
+
+# the monitors read other users' processes: the collector any of them (an unknown program may run as any user), the
+# memory watchdog and the model manager the model servers'
+
+# What a program outside any type may still create after the policy is loaded. Each was found as a refusal on the board
+# (secpolmonitor -p): the temperature driver's two devices (it has to be restarted when it crashes), the loop device and
+# mount point of the encrypted volume, of its test and of the full-disk drill. /dev/hsm is not here: only the vault's
+# type serves it, which target-check verifies.
+allow_attach default { /dev/thermal /dev/thermal_ext /dev/sqsec* /dev/sqfull* mount:/...
+                       /mydata/sentinel/vault /data/enc-test/vault /mydata/drill-full };
+
+# sentineld runs as its own user (1104, with the shared service group 1100) and may only become those
+allow sq_sentineld_t self:ability { setuid:1104 setgid:1100 nonroot network/jailroot network/reuseport };
+
+# detectd likewise: its own user (1105, shared service group 1100)
+allow sq_detectd_t self:ability { setuid:1105 setgid:1100 nonroot network/jailroot };
+
+
+# actd: the only root program of the response path. It may stop another user's service (SIGTERM) and change owner of the pipe
+# it makes for the gate; it has no network and no key.
+allow sq_actd_t self:ability { signal:15 iofunc/chown };
+allow sq_actd_t default:channel connect;
+
+# The other daemons run as their own users too (2026-12-21). Each may become only that user and the shared service group
+# 1100. One statement per type, with "nonroot": the abilities listed in it are kept after the switch to the unprivileged user
+# (an ability granted in a separate statement is not, as pfctl's "/dev/pf: Operation not permitted" showed).
+# hsmd: the vault, owner of the key folder
+allow sq_hsmd_t self:ability { setuid:1112 setgid:1100 nonroot network/jailroot };
+# pfband: drives pf; changes the group of its ban pipe
+allow sq_pfband_t self:ability { setuid:1111 setgid:1100 nonroot network/admin network/jailroot iofunc/chown };
+# gated: decides and keeps the audit chain; signs its head through the vault; asks actd for the root-only responses
+allow sq_gated_t self:ability { setuid:1113 setgid:1100 nonroot hsm/sign-evidence channel_connect:sq_hsmd_t iofunc/chown network/jailroot };
+# memwatchd: stops (SIGKILL) a process above its cap, whoever owns it; never starts one (sandbox-run -S). Signal 15 is for
+# the parent that sandbox-run leaves behind: without it `stop` could not end the watchdog, and each restart left one running
+allow sq_memwatchd_t self:ability { setuid:1106 setgid:1100 spawn_setuid:1106 spawn_setgid:1100 xprocess_able nonroot signal:9,15 xprocess_query network/jailroot };
+# otad: files under /mydata/ota and /mydata/slots, and the health check of a new slot
+allow sq_otad_t self:ability { setuid:1107 setgid:1100 nonroot network/jailroot };
+# collectord: the mailbox registers (temperature, throttling), other processes' owners and paths
+allow sq_collectord_t self:ability { setuid:1108 setgid:1100 nonroot mem_phys:70799929344-70799933439 iofunc/chown xprocess_query network/jailroot };
+# modeld: itself 1109; its model servers are started as 1110
+allow sq_modeld_t self:ability { setuid:1109,1110 setgid:1100,1110 nonroot network/jailroot spawn_setuid:1110 spawn_setgid:1110 xprocess_able signal:1,2,9,15 xprocess_query:1110 };
+# intcheck: already unprivileged (1102); with sandbox-run -S it also starts its child as that user
+allow sq_intcheck_t self:ability { spawn_setuid:1102 nonroot };
+# logfeed: QNX's slog2info -w as root in a type with nothing but the connection to the services it reads (the system log)
+allow sq_logfeed_t default:channel connect;
